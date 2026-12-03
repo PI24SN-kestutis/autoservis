@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="lt" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Užsakymai')}">
+    <title>Užsakymai</title>
+</head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main>
+    <h1>Užsakymai</h1>
+    <table>
+        <thead><tr><th>Nr.</th><th>Numeris</th><th>Telefonas</th><th>Būsena</th><th>Įspėjimai</th></tr></thead>
+        <tbody>
+        <tr th:each="stored : ${orders}">
+            <td><a th:href="@{/orders/{id}(id=${stored.id()})}" th:text="${stored.id()}">1</a></td>
+            <td th:text="${stored.order().plate().value()}">ABC123</td>
+            <td th:text="${stored.order().ownerPhone().value()}">+370...</td>
+            <td th:text="${stored.order().status()}">REGISTERED</td>
+            <td class="warning" th:text="${#strings.listJoin(stored.order().warnings(), '; ')}"></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(orders)}"><td colspan="5">Užsakymų nėra</td></tr>
+        </tbody>
+    </table>
+    <form method="post" action="/orders" th:if="${canManageOrders}">
+        <fieldset>
+            <legend>Naujas užsakymas</legend>
+            <label>Valstybinis numeris <input type="text" name="plate"></label>
+            <label>Savininko telefonas <input type="text" name="ownerPhone"></label>
+            <button type="submit">Registruoti</button>
+        </fieldset>
+    </form>
+</main>
+</body>
+</html>

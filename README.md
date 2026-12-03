@@ -29,6 +29,10 @@ Roles ir scenarijai: [docs/business-plan.md](docs/business-plan.md). Kokybės st
 | Juodojo sąrašo lygiai | `WARNING` – įspėjama, `BLOCKED` – užsakymas neregistruojamas; galioja griežčiausias |
 | Teisės | Matrica rolė × veiksmas su „tik savo“ apribojimu (`AccessPolicy`) |
 
+## Web sąsaja
+
+Atidarykite <http://localhost:8080>, pasirinkite rolę (prisijungimo kol kas nėra) ir, jei reikia, vartotoją: meistro vardą arba savininko telefoną. Puslapiai: užsakymų sąrašas ir registracija (`/orders`), užsakymo informacija su sąmata ir eilutėmis (`/orders/{id}`), juodasis sąrašas (`/blacklist`). Mygtukai rodomi pagal rolės teises, o serveris teises tikrina visada.
+
 ## REST API
 
 Prisijungimo kol kas nėra: rolė nurodoma antraštėmis `X-Role` (pvz. `autoserviso.vadovas`) ir, kai reikia atpažinti savininką, `X-User` (meistro vardas arba savininko telefonas). Duomenys laikomi atmintyje ir dingsta sustabdžius programą.

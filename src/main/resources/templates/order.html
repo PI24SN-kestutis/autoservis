@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="lt" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Užsakymas')}">
+    <title>Užsakymas</title>
+</head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main>
+    <h1>Užsakymas <span th:text="${order.id()}">1</span></h1>
+    <p>Numeris: <b th:text="${order.order().plate().value()}">ABC123</b>,
+       telefonas: <span th:text="${order.order().ownerPhone().value()}">+370...</span>,
+       būsena: <b th:text="${order.order().status()}">REGISTERED</b></p>
+    <p class="warning" th:each="warning : ${order.order().warnings()}" th:text="${warning}"></p>
+
+    <table>
+        <thead><tr><th>Aprašymas</th><th>Tipas</th><th>Kiekis</th><th>Kaina</th><th>Suma</th></tr></thead>
+        <tbody>
+        <tr th:each="line : ${lines}">
+            <td th:text="${line.description()}">Darbas</td>
+            <td th:text="${line.type()}">LABOR</td>
+            <td th:text="${line.quantity()}">1</td>
+            <td th:text="${line.unitPrice()}">10.00</td>
+            <td th:text="${line.total()}">10.00</td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(lines)}"><td colspan="5">Eilučių nėra</td></tr>
+        </tbody>
+    </table>
+
+    <h2>Sąmata</h2>
+    <form method="get" th:action="@{/orders/{id}(id=${order.id()})}">
+        <label>Baigti vizitai (lojalumo nuolaidai) <input type="number" min="0" name="visits" th:value="${visits}"></label>
+        <button type="submit">Perskaičiuoti</button>
+    </form>
+    <table>
+        <tr><th>Darbai</th><td th:text="${estimate.laborTotal()}">0.00</td></tr>
+        <tr><th>Dalys</th><td th:text="${estimate.partsTotal()}">0.00</td></tr>
+        <tr><th>Nuolaida</th><td th:text="${estimate.discount()}">0.00</td></tr>
+        <tr><th>Suma be PVM</th><td th:text="${estimate.netTotal()}">0.00</td></tr>
+        <tr><th>PVM</th><td th:text="${estimate.vat()}">0.00</td></tr>
+        <tr><th>Iš viso</th><td><b th:text="${estimate.total()}">0.00</b></td></tr>
+    </table>
+
+    <div th:if="${canManageOrders}">
+        <form method="post" th:action="@{/orders/{id}/lines(id=${order.id()})}">
+            <fieldset>
+                <legend>Nauja eilutė</legend>
+                <label>Aprašymas <input type="text" name="description"></label>
+                <label>Tipas
+                    <select name="type"><option th:each="t : ${lineTypes}" th:value="${t}" th:text="${t}">LABOR</option></select>
+                </label>
+                <label>Kiekis <input type="text" name="quantity" value="1"></label>
+                <label>Kaina be PVM <input type="text" name="unitPrice"></label>
+                <button type="submit">Pridėti</button>
+            </fieldset>
+        </form>
+        <form class="inline" method="post" th:action="@{/orders/{id}/status(id=${order.id()})}">
+            <input type="hidden" name="action" value="start"><button type="submit">Pradėti</button>
+        </form>
+        <form class="inline" method="post" th:action="@{/orders/{id}/status(id=${order.id()})}">
+            <input type="hidden" name="action" value="complete"><button type="submit">Užbaigti</button>
+        </form>
+        <form class="inline" method="post" th:action="@{/orders/{id}/status(id=${order.id()})}">
+            <input type="hidden" name="action" value="deliver"><button type="submit">Išduoti klientui</button>
+        </form>
+        <form class="inline" method="post" th:action="@{/orders/{id}/status(id=${order.id()})}">
+            <input type="hidden" name="action" value="cancel"><button type="submit">Atšaukti</button>
+        </form>
+    </div>
+</main>
+</body>
+</html>

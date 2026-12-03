@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="lt" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title}">Autoservisas</title>
+    <style>
+        body { font-family: system-ui, sans-serif; margin: 0; color: #1f2933; background: #f5f7fa; }
+        main { max-width: 960px; margin: 0 auto; padding: 1rem; }
+        nav { background: #243b53; color: #fff; padding: .6rem 1rem; display: flex; gap: 1rem; align-items: center; }
+        nav a { color: #fff; }
+        nav form { margin: 0 0 0 auto; }
+        table { border-collapse: collapse; width: 100%; background: #fff; }
+        th, td { border: 1px solid #d9e2ec; padding: .4rem .6rem; text-align: left; }
+        form.inline { display: inline; }
+        fieldset { background: #fff; border: 1px solid #d9e2ec; margin: 1rem 0; }
+        label { display: inline-block; margin: .2rem .8rem .2rem 0; }
+        .message { background: #e3f9e5; border: 1px solid #5ed97a; padding: .5rem; margin: .5rem 0; }
+        .error { background: #ffe3e3; border: 1px solid #e66; padding: .5rem; margin: .5rem 0; }
+        .warning { color: #b44d12; }
+    </style>
+</head>
+<body>
+<header th:fragment="header">
+    <nav>
+        <strong>Autoservisas</strong>
+        <a href="/orders">Užsakymai</a>
+        <a href="/blacklist" th:if="${canViewBlacklist}">Juodasis sąrašas</a>
+        <span>Rolė: <b th:text="${roleId}">role</b><span th:if="${user != ''}"> (<span th:text="${user}">user</span>)</span></span>
+        <form method="post" action="/session/end"><button type="submit">Keisti rolę</button></form>
+    </nav>
+    <div class="message" th:if="${message}" th:text="${message}">OK</div>
+    <div class="error" th:if="${error}" th:text="${error}">Klaida</div>
+</header>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="lt" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Juodasis sąrašas')}">
+    <title>Juodasis sąrašas</title>
+</head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main>
+    <h1>Juodasis sąrašas</h1>
+    <table>
+        <thead><tr><th>Nr.</th><th>Numeris</th><th>Telefonas</th><th>Lygis</th><th>Priežastis</th><th>Galioja iki</th><th>Aktyvus</th><th></th></tr></thead>
+        <tbody>
+        <tr th:each="entry : ${entries}">
+            <td th:text="${entry.id()}">0</td>
+            <td th:text="${entry.plate()}">ABC123</td>
+            <td th:text="${entry.ownerPhone()}">+370...</td>
+            <td th:text="${entry.level()}">BLOCKED</td>
+            <td th:text="${entry.reason()}">Priežastis</td>
+            <td th:text="${entry.validUntil()}">-</td>
+            <td th:text="${entry.active() ? 'taip' : 'ne'}">taip</td>
+            <td>
+                <form method="post" th:action="@{/blacklist/{id}/remove(id=${entry.id()})}"
+                      th:if="${canManageBlacklist and entry.removedOn() == null}">
+                    <button type="submit">Pašalinti</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(entries)}"><td colspan="8">Įrašų nėra</td></tr>
+        </tbody>
+    </table>
+    <form method="post" action="/blacklist" th:if="${canManageBlacklist}">
+        <fieldset>
+            <legend>Naujas įrašas (reikia numerio arba telefono)</legend>
+            <label>Valstybinis numeris <input type="text" name="plate"></label>
+            <label>Savininko telefonas <input type="text" name="ownerPhone"></label>
+            <label>Lygis
+                <select name="level"><option th:each="l : ${levels}" th:value="${l}" th:text="${l}">WARNING</option></select>
+            </label>
+            <label>Priežastis <input type="text" name="reason"></label>
+            <label>Galioja iki (yyyy-mm-dd) <input type="text" name="validUntil"></label>
+            <button type="submit">Pridėti</button>
+        </fieldset>
+    </form>
+</main>
+</body>
+</html>

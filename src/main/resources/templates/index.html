@@ -1,12 +1,30 @@
 <!DOCTYPE html>
 <html lang="lt" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+<head th:replace="~{fragments :: head(${appName})}">
     <title th:text="${appName}">Autoservisas</title>
 </head>
 <body>
+<main>
     <h1 th:text="${appName}">Autoservisas</h1>
     <p>Remonto užsakymų ir rezervacijų valdymo sistema.</p>
+    <div class="error" th:if="${error}" th:text="${error}">Klaida</div>
+    <form method="post" action="/session">
+        <fieldset>
+            <legend>Pasirinkite rolę (prisijungimo kol kas nėra)</legend>
+            <label>Rolė
+                <select name="role">
+                    <option value="autoserviso.vadovas">autoserviso.vadovas</option>
+                    <option value="autoserviso.meistras">autoserviso.meistras</option>
+                    <option value="auto.savininkas">auto.savininkas</option>
+                    <option value="sistemos.administratorius">sistemos.administratorius</option>
+                </select>
+            </label>
+            <label>Vartotojas (meistro vardas arba savininko telefonas)
+                <input type="text" name="user">
+            </label>
+            <button type="submit">Tęsti</button>
+        </fieldset>
+    </form>
+</main>
 </body>
 </html>

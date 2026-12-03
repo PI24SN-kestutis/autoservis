@@ -20,6 +20,7 @@ import lt.autoservisas.domain.estimate.RepairLine;
 import lt.autoservisas.domain.order.RepairOrder;
 import lt.autoservisas.domain.security.AccessPolicy;
 import lt.autoservisas.domain.security.Action;
+import lt.autoservisas.domain.security.Grant;
 import lt.autoservisas.domain.security.Role;
 import lt.autoservisas.domain.vehicle.PlateNumber;
 
@@ -58,6 +59,18 @@ public class AutoservisService {
         StoredOrder stored = find(id);
         accessPolicy.require(role, Action.VIEW_ORDER, isOwner(role, user, stored));
         return stored;
+    }
+
+    /** Orders the role may see: all for manager and administrator, only own ones for the others. */
+    public synchronized List<StoredOrder> listOrders(Role role, String user) {
+        return orders.values().stream()
+                .filter(stored -> accessPolicy.isAllowed(role, Action.VIEW_ORDER, isOwner(role, user, stored)))
+                .toList();
+    }
+
+    /** True if the role may ever do the action (for showing or hiding buttons). */
+    public boolean isPermitted(Role role, Action action) {
+        return accessPolicy.grantFor(role, action) != Grant.DENIED;
     }
 
     public synchronized StoredOrder addLine(Role role, String user, long id, String description,

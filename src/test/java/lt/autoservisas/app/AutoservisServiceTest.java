@@ -187,6 +187,26 @@ class AutoservisServiceTest {
                 .isThrownBy(() -> service.changeStatus(MANAGER, "v", stored.id(), null));
     }
 
+    @Test
+    void listShowsOrdersByRole() {
+        registerAs(MECHANIC, "jonas");
+        registerAs(MECHANIC, "petras");
+        service.registerOrder(MANAGER, "v", "XYZ 999", "+37060000002");
+
+        assertThat(service.listOrders(MANAGER, null)).hasSize(3);
+        assertThat(service.listOrders(ADMIN, null)).hasSize(3);
+        assertThat(service.listOrders(MECHANIC, "jonas")).hasSize(1);
+        assertThat(service.listOrders(MECHANIC, null)).isEmpty();
+        assertThat(service.listOrders(OWNER, "+37060000002")).hasSize(1);
+    }
+
+    @Test
+    void permittedActionsAreKnownForTheMenu() {
+        assertThat(service.isPermitted(MANAGER, lt.autoservisas.domain.security.Action.MANAGE_BLACKLIST)).isTrue();
+        assertThat(service.isPermitted(MECHANIC, lt.autoservisas.domain.security.Action.VIEW_BLACKLIST)).isTrue();
+        assertThat(service.isPermitted(OWNER, lt.autoservisas.domain.security.Action.VIEW_BLACKLIST)).isFalse();
+    }
+
     // ---- blacklist ----
 
     @Test

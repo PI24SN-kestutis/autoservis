@@ -18,7 +18,7 @@ Papildomai mažesnės rizikos sritys (įvesties normalizavimas: `PlateNumber`, `
 ## 2. Testų piramidė
 
 ```
-        /  UI / E2E  \        tik rankinė demonstracija (nėra automatizuota)
+        /  UI / E2E  \        naršyklės E2E: tik rankinė demonstracija
        /--------------\
       /   API testai   \      MockMvc per REST API (`ApiIT`)
      /------------------\
@@ -33,7 +33,8 @@ Papildomai mažesnės rizikos sritys (įvesties normalizavimas: `PlateNumber`, `
 | Unit (privaloma) | JUnit 5, AssertJ, parametrizuoti testai | Verslo logika `domain` pakete, be Spring ir duomenų bazės | Įgyvendinta, ~80 testų metodų, padengimas ~100 % domeno |
 | Integraciniai | `@SpringBootTest` + MockMvc, `maven-failsafe-plugin` (`*IT`) | Ar aplikacija pasikelia ir atsako (pradinis puslapis, 404) | Įgyvendinta (`HomePageIT`) |
 | API (pasirinktas papildomas lygis) | MockMvc (`ApiIT`) | REST taškai, rolės per `X-Role`, kodai 401 / 403 / 404 / 409 / 422 | Įgyvendinta |
-| UI / E2E | – | – | Nenaudojama: sąsaja minimali, rizika maža |
+| UI | MockMvc + Thymeleaf (`UiPagesIT`) | Puslapiai atsiveria, rolės matomumas, klaidų pranešimai, formų veiksmai | Įgyvendinta |
+| E2E (naršyklė) | – | – | Nenaudojama: sąsaja minimali, rizika maža, demonstruojama rankiniu būdu |
 
 Principas: kuo daugiau testų apačioje (greiti, pigūs, tikslūs), mažai viršuje (lėti, trapūs).
 
