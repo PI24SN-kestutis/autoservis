@@ -29,6 +29,28 @@ Roles ir scenarijai: [docs/business-plan.md](docs/business-plan.md). Kokybės st
 | Juodojo sąrašo lygiai | `WARNING` – įspėjama, `BLOCKED` – užsakymas neregistruojamas; galioja griežčiausias |
 | Teisės | Matrica rolė × veiksmas su „tik savo“ apribojimu (`AccessPolicy`) |
 
+## REST API
+
+Prisijungimo kol kas nėra: rolė nurodoma antraštėmis `X-Role` (pvz. `autoserviso.vadovas`) ir, kai reikia atpažinti savininką, `X-User` (meistro vardas arba savininko telefonas). Duomenys laikomi atmintyje ir dingsta sustabdžius programą.
+
+| Metodas ir kelias | Paskirtis |
+|---|---|
+| `POST /api/orders` | Registruoti užsakymą (`plate`, `ownerPhone`) |
+| `GET /api/orders/{id}` | Peržiūrėti užsakymą |
+| `POST /api/orders/{id}/lines` | Pridėti eilutę (`description`, `type`, `quantity`, `unitPrice`) |
+| `POST /api/orders/{id}/status` | Keisti būseną (`action`: start, complete, deliver, cancel) |
+| `GET /api/orders/{id}/estimate?visits=N` | Sąmata su lojalumo nuolaida |
+| `GET/POST /api/blacklist`, `DELETE /api/blacklist/{id}` | Juodasis sąrašas |
+
+Klaidų kodai: 401 nėra arba nežinoma rolė, 403 nepakanka teisių, 404 nerasta, 409 neleidžiama būsena arba užblokuotas klientas, 422 netinkami duomenys.
+
+Pavyzdys:
+
+```bash
+curl -X POST http://localhost:8080/api/orders -H "X-Role: autoserviso.vadovas" \
+  -H "Content-Type: application/json" -d '{"plate":"ABC123","ownerPhone":"+37060000001"}'
+```
+
 ## Reikalingos versijos
 
 - JDK 21
