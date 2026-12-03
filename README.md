@@ -64,4 +64,6 @@ Windows PowerShell aplinkoje vietoje `./mvnw` rašykite `.\mvnw.cmd`.
 Pipeline: [.github/workflows/ci.yml](.github/workflows/ci.yml) – veikia per `push` ir `pull_request`.
 Paskutinis sėkmingas vykdymas: [Actions](https://github.com/PI24SN-kestutis/autoservis/actions/workflows/ci.yml) (ženkliukas viršuje rodo dabartinę būseną).
 
-<!-- TODO prieš atsiskaitymą: įdėti ekrano nuotrauką docs/ci-proof.png ir nurodyti run numerį bei datą -->
+![CI vykdymų istorija – visi 4 vykdymai sėkmingi](docs/ci-proof.png)
+
+Paskutinis sėkmingas vykdymas: CI #4, commit `c36c282`, 2026-12-03.
