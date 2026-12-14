@@ -10,7 +10,7 @@ import java.util.List;
  */
 public class EstimateCalculator {
 
-    static final BigDecimal VAT_RATE = new BigDecimal("0.21");
+    static final BigDecimal VAT_RATE = new BigDecimal("0.20");
 
     private static final int CENTS = 2;
 
