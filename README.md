@@ -14,7 +14,16 @@ Autoserviso remonto užsakymų valdymo sistema su juoduoju sąrašu ir keturiomi
 
 Sistema padeda autoservisui registruoti remonto užsakymus, skaičiuoti sąmatas, valdyti nepageidaujamų klientų (juodąjį) sąrašą ir atskirti teises pagal roles:
 `autoserviso.meistras`, `auto.savininkas`, `autoserviso.vadovas`, `sistemos.administratorius`.
-Roles ir scenarijai: [docs/business-plan.md](docs/business-plan.md). Kokybės strategija: [QUALITY_STRATEGY.md](QUALITY_STRATEGY.md).
+Kokybės strategija: [QUALITY_STRATEGY.md](QUALITY_STRATEGY.md).
+
+### Rolės
+
+| Rolė | Ką gali |
+|---|---|
+| `autoserviso.meistras` | Mato ir keičia tik savo užsakymus, mato juodąjį sąrašą |
+| `auto.savininkas` | Mato tik savo užsakymus (pagal telefono numerį), nieko nekeičia |
+| `autoserviso.vadovas` | Registruoja užsakymus, mato viską, tvarko juodąjį sąrašą |
+| `sistemos.administratorius` | Mato viską, bet verslo sprendimų nepriima (valdys vartotojus) |
 
 ### Verslo taisyklės
 
